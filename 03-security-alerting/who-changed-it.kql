@@ -1,0 +1,7 @@
+// Who changed a firewall rule in the last day, from where, and which one?
+AzureActivity
+| where TimeGenerated > ago(1d)
+| where OperationNameValue =~ "Microsoft.Network/networkSecurityGroups/securityRules/write"
+| where ActivityStatusValue =~ "Success"
+| project TimeGenerated, Caller, CallerIpAddress, ResourceGroup, _ResourceId
+| order by TimeGenerated desc

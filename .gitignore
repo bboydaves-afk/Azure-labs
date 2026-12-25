@@ -1,0 +1,4 @@
+# Local only
+*.pubkey
+.DS_Store
+Thumbs.db
