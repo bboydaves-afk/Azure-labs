@@ -31,6 +31,24 @@ flowchart LR
 3. Wait for the email. A new alert rule can take a few minutes to become active, so if nothing arrives, change the rule again.
 4. Investigate. In the portal, open the `log-lab-alerting` workspace, choose **Logs**, and run [`who-changed-it.kql`](who-changed-it.kql). It shows who made the change and from which IP address.
 
+## Results
+
+Deployed on 2026-12-28 to East US 2. 6 resources, 29 seconds.
+
+![What-if preview](images/lab3-whatif.png)
+![Deployment](images/lab3-deploy.png)
+
+**Trigger it.** Opening SSH from the internet on the detached test firewall succeeded, and the activity log recorded it as `securityRules/write`. The first change was made 90 seconds after the alert rule was created and nothing fired, which is the activation delay step 3 warns about. A second change to the same rule fired the alert within a minute, and Azure Monitor lists it with the email sent.
+
+![Trigger the alert](images/lab3-trigger.png)
+![The alert fires](images/lab3-fired.png)
+
+**Investigate.** The first two rule changes never reached the workspace. They were made within minutes of the diagnostic setting being created, before the export was live, while events from a few minutes later arrived fine. A third change to the rule was exported within minutes, and the query named the caller, the IP address and the rule. Treat the first few minutes after creating a diagnostic setting as a blind spot.
+
+![Who changed it](images/lab3-kql.png)
+
+**The gap, confirmed.** The trigger screenshot also shows a firewall created from a template with the same risky rule already inside it. The activity log recorded that as `networkSecurityGroups/write`, not `securityRules/write`, so the alert stayed silent for it. The fix is a second alert on that operation, which is left as the exercise below.
+
 ## Find the gap
 
 The alert watches for changes to a single rule. Create a new firewall with the risky rule already inside it, using a template, and Azure records a different operation: `Microsoft.Network/networkSecurityGroups/write`.
