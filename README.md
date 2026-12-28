@@ -6,11 +6,11 @@ Three small Azure environments, written as code. Each one solves a problem an IT
 
 | Lab | Problem it solves | Skills | Deployed |
 |---|---|---|---|
-| [1. Private network](01-private-network/) | Storage should not be reachable from the internet | Hub-and-spoke, peering, NSGs, private endpoints, private DNS | Not yet |
-| [2. Governance guardrails](02-governance-guardrails/) | People deploy to the wrong region, skip tags and overspend | Azure Policy, RBAC, budgets, locks | Not yet |
+| [1. Private network](01-private-network/) | Storage should not be reachable from the internet | Hub-and-spoke, peering, NSGs, private endpoints, private DNS | [2026-12-28](01-private-network/#results) |
+| [2. Governance guardrails](02-governance-guardrails/) | People deploy to the wrong region, skip tags and overspend | Azure Policy, RBAC, budgets, locks | [2026-12-28](02-governance-guardrails/#results) |
 | [3. Security alerting](03-security-alerting/) | Nobody notices when a firewall rule changes | Azure Monitor, Log Analytics, KQL, action groups | Not yet |
 
-Every change is compiled and linted by GitHub Actions. "Deployed" changes to a date, with results in the lab's README, once I have run it in Azure.
+Every change is compiled and linted by GitHub Actions. "Deployed" links to the results in each lab's README, with the real output from my Azure subscription.
 
 ## Before you start
 

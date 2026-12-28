@@ -42,6 +42,21 @@
 
 2. Decide what you would do in a real environment: who can remove the lock, and how you would know they did. [Lab 3](../03-security-alerting/) covers alerting on changes.
 
+## Results
+
+Deployed on 2026-12-28 to East US 2. 5 resources, under 6 seconds. The tests ran about 10 minutes later.
+
+![What-if preview](images/lab2-whatif.png)
+![Deployment](images/lab2-deploy.png)
+
+**Test.** The first run used West Europe as the wrong region, and Azure refused it before policy could, because this subscription is not eligible for that region. The script reported that as `UNCLEAR` rather than a pass, which is what it is for. The run below uses East US as the wrong region. Every mistake was blocked for the right reason, and the correct resource was allowed.
+
+![Test](images/lab2-test.png)
+
+**Break it.** Deleting the tag rule failed with `ScopeLocked`. The delete lock on the resource group protects the policy assignments too.
+
+![Break it](images/lab2-break.png)
+
 ## Why it is built this way
 
 - **Built-in policies.** Microsoft maintains them, so there is less to look after.

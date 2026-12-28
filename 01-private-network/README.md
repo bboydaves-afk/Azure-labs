@@ -54,6 +54,28 @@ flowchart LR
 
 **The lesson:** when a private endpoint "doesn't work", check DNS before the firewall.
 
+## Results
+
+Deployed on 2026-12-28 to East US 2. 14 resources, 1 minute 8 seconds.
+
+- `Standard_B1s` had no capacity in East US 2 that day, so the deployment used `-p vmSize=Standard_D2als_v7`, as the note in step 2 suggests.
+- A test run 60 seconds after the deployment reported port 443 closed. The same test a few minutes later passed, so give a new private endpoint a moment to settle before trusting a failure.
+
+![What-if preview](images/lab1-whatif.png)
+![Deployment](images/lab1-deploy.png)
+
+**Test.** The name resolves to the private endpoint at 10.0.1.4, port 443 is open and port 80 is blocked.
+
+![Test](images/lab1-test.png)
+
+**Break it.** With the spoke DNS link gone, the name resolves to the storage account's public address instead. The test fails on DNS, and it also reports ports 443 and 80 open, because the public endpoint still accepts a TCP connection. The firewall on the storage account works at the service layer, so requests are refused there. The VM's resolver cache was flushed so the change showed up straight away.
+
+![Break it](images/lab1-break.png)
+
+**Fix it.** Deploying the template again put back only the missing link, and the test passed.
+
+![Fix it](images/lab1-fix.png)
+
 ## Why it is built this way
 
 - **Private endpoint, not an IP allow list.** The public door is closed, so there is no list to maintain.
